@@ -1,8 +1,8 @@
-# Notification object
+# Data structures
+
+## Notification object
 
 Represents a single Spyglass notification.
-
-## Object structure
 
 | Name               | Type        | Description                                                                                |
 |--------------------|-------------|--------------------------------------------------------------------------------------------|
@@ -39,13 +39,22 @@ doc_binary_id = Binary(streamer_id_bytes + oid_bytes)
 
 | Field    | Name                | Description                                                                                                                                                           |
 |----------|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `1 >> 0` | minimal_embed       | Remove the stream preview from the embed. Overriden by `no_embed`.                                                                                                    |
+| `1 >> 0` | minimal_embed       | Remove the stream preview from the embed. Overridden by `no_embed`.                                                                                                    |
 | `1 >> 1` | no_embed            | Remove the message embed entirely.                                                                                                                                    |
 | `1 >> 2` | extended_cooldown   | Deprecated. Add an 8-hour cooldown between notification posts. Not implemented in v1.0.1 of spyglass-receiver.                                                        |
 | `1 >> 3` | embed_image_box_art | Replace the embed's stream preview with an image of the current game's box art.                                                                                       |
 | `1 >> 4` | auto_crosspost      | Automatically [crosspost](https://discord.com/developers/docs/resources/channel#crosspost-message) the notification message if it belongs to an announcement channel. |
 
-### LastEvent object
+### `stream_end_action` values
+
+| Value | Name       | Description                                               |
+|-------|------------|-----------------------------------------------------------|
+| 0     | do_nothing | Do nothing. Default.                                      |
+| 1     | send_new   | Send a new message when the stream goes offline.          |
+| 2     | edit       | Edit the existing 'stream online' notification message.   |
+| 3     | delete     | Delete the existing 'stream online' notification message. |
+
+## LastEvent object
 
 | Name                    | Type    | Description                                                          |
 |-------------------------|---------|----------------------------------------------------------------------|
@@ -56,7 +65,7 @@ doc_binary_id = Binary(streamer_id_bytes + oid_bytes)
 | regex_matched           | bool    | True if the notification event matched any/all regex patterns set.   |
 | stream_id               | string  | Twitch stream ID.                                                    |
 
-#### Error object
+### Error object
 
 | Name    | Type   | Description                 |
 |---------|--------|-----------------------------|
@@ -64,26 +73,17 @@ doc_binary_id = Binary(streamer_id_bytes + oid_bytes)
 | message | string | Discord API error message.  |
 | status  | int    | HTTP status of the request. |
 
-### Regex object
+## Regex object
 
 | Name     | Type          | Description                                    |
 |----------|---------------|------------------------------------------------|
 | mode     | int           | `0` for logical OR, `1` for logical AND.       |
 | patterns | list[Pattern] | List of pattern objects for this notification. |
 
-#### Pattern object
+### Pattern object
 
 | Name       | Type   | Description                                                                        |
 |------------|--------|------------------------------------------------------------------------------------|
 | field      | string | One of `game`, `title`.                                                            |
 | match_type | bool   | True if the pattern must match to send a notification, false if it must not match. |
 | pattern    | string | Regular Expression pattern.                                                        |
-
-### `stream_end_action` values
-
-| Value | Name       | Description                                               |
-|-------|------------|-----------------------------------------------------------|
-| 0     | do_nothing | Do nothing. Default.                                      |
-| 1     | send_new   | Send a new message when the stream goes offline.          |
-| 2     | edit       | Edit the existing 'stream online' notification message.   |
-| 3     | delete     | Delete the existing 'stream online' notification message. |
