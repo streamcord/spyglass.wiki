@@ -39,11 +39,11 @@ doc_binary_id = Binary(streamer_id_bytes + oid_bytes)
 
 | Field    | Name                | Description                                                                                                                                                           |
 |----------|---------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `1 >> 0` | minimal_embed       | Remove the stream preview from the embed. Overridden by `no_embed`.                                                                                                    |
-| `1 >> 1` | no_embed            | Remove the message embed entirely.                                                                                                                                    |
-| `1 >> 2` | extended_cooldown   | Deprecated. Add an 8-hour cooldown between notification posts. Not implemented in v1.0.1 of spyglass-receiver.                                                        |
-| `1 >> 3` | embed_image_box_art | Replace the embed's stream preview with an image of the current game's box art.                                                                                       |
-| `1 >> 4` | auto_crosspost      | Automatically [crosspost](https://discord.com/developers/docs/resources/channel#crosspost-message) the notification message if it belongs to an announcement channel. |
+| `1 << 0` | minimal_embed       | Remove the stream preview from the embed. Overridden by `no_embed`.                                                                                                    |
+| `1 << 1` | no_embed            | Remove the message embed entirely.                                                                                                                                    |
+| `1 << 2` | extended_cooldown   | Deprecated. Add an 8-hour cooldown between notification posts. Not implemented in v1.0.1 of spyglass-receiver.                                                        |
+| `1 << 3` | embed_image_box_art | Replace the embed's stream preview with an image of the current game's box art.                                                                                       |
+| `1 << 4` | auto_crosspost      | Automatically [crosspost](https://discord.com/developers/docs/resources/channel#crosspost-message) the notification message if it belongs to an announcement channel. |
 
 ### `stream_end_action` values
 
