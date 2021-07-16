@@ -77,7 +77,7 @@ doc_binary_id = Binary(streamer_id_bytes + oid_bytes)
 
 | Name     | Type          | Description                                    |
 |----------|---------------|------------------------------------------------|
-| mode     | int           | `0` for logical OR, `1` for logical AND.       |
+| logic    | int           | `0` for logical OR, `1` for logical AND.       |
 | patterns | list[Pattern] | List of pattern objects for this notification. |
 
 ### Pattern object
